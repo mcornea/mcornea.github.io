@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">GNSS to PTP clock synchronization</title>
+  <desc id="desc">A ZED-F9T receiver provides a PPS pulse and NMEA time to ts2phc, which disciplines the compute03 I210 hardware clock. ptp4l distributes time to a client VM, where phc2sys synchronizes the system clock.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#eef3fb"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#64748b" flood-opacity=".12"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#d97706"/>
+    </marker>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .title { fill: #0f172a; font-size: 36px; font-weight: 750; letter-spacing: -0.8px; }
+      .subtitle { fill: #475569; font-size: 16px; }
+      .eyebrow { fill: #2563eb; font-size: 12px; font-weight: 750; letter-spacing: 1.8px; }
+      .panel-title { fill: #0f172a; font-size: 16px; font-weight: 700; }
+      .panel-sub { fill: #64748b; font-size: 12px; }
+      .node-title { fill: #0f172a; font-size: 15px; font-weight: 700; }
+      .node-sub { fill: #475569; font-size: 12px; }
+      .edge-label { font-size: 11px; font-weight: 700; }
+      .legend { fill: #334155; font-size: 12px; font-weight: 600; }
+      .small { fill: #64748b; font-size: 11px; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <circle cx="1335" cy="72" r="82" fill="#dbeafe" opacity=".48"/>
+  <circle cx="1380" cy="115" r="42" fill="#ede9fe" opacity=".55"/>
+
+  <text x="64" y="50" class="eyebrow">HOME LAB TIMING EXPERIMENT</text>
+  <text x="64" y="96" class="title">From GNSS to synchronized clocks</text>
+  <text x="66" y="127" class="subtitle">A precise pulse disciplines the grandmaster PHC; PTP carries that reference to the client.</text>
+
+  <!-- Main panels -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="165" width="330" height="625" rx="24" fill="#ffffff" stroke="#d8e3f0"/>
+    <rect x="400" y="165" width="465" height="625" rx="24" fill="#ffffff" stroke="#d8e3f0"/>
+    <rect x="890" y="165" width="500" height="625" rx="24" fill="#ffffff" stroke="#d8e3f0"/>
+  </g>
+  <path d="M74 165H356Q380 165 380 189V195H50V189Q50 165 74 165Z" fill="#38bdf8"/>
+  <path d="M424 165H841Q865 165 865 189V195H400V189Q400 165 424 165Z" fill="#34d399"/>
+  <path d="M914 165H1366Q1390 165 1390 189V195H890V189Q890 165 914 165Z" fill="#a78bfa"/>
+
+  <!-- Panel headings -->
+  <circle cx="80" cy="224" r="16" fill="#e0f2fe"/>
+  <text x="80" y="229" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="800">01</text>
+  <text x="106" y="221" class="panel-title">GNSS reference</text>
+  <text x="106" y="241" class="panel-sub">Satellite time, antenna, receiver</text>
+
+  <circle cx="432" cy="224" r="16" fill="#dcfce7"/>
+  <text x="432" y="229" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">02</text>
+  <text x="458" y="221" class="panel-title">Grandmaster · compute03</text>
+  <text x="458" y="241" class="panel-sub">GNSS-disciplined I210 hardware clock</text>
+
+  <circle cx="922" cy="224" r="16" fill="#ede9fe"/>
+  <text x="922" y="229" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="800">03</text>
+  <text x="948" y="221" class="panel-title">PTP client · compute02 VM</text>
+  <text x="948" y="241" class="panel-sub">Passed-through I210 · CentOS Stream 10</text>
+
+  <!-- Connectors behind the nodes -->
+  <path d="M215 358V390" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 6" marker-end="url(#arrow-slate)"/>
+  <path d="M215 470V505" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <path d="M340 545C430 505 510 365 650 365" fill="none" stroke="#0284c7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M340 574C385 574 405 555 450 555" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow-violet)"/>
+  <path d="M620 535C640 505 665 465 700 420" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-violet)"/>
+  <path d="M740 420V650" fill="none" stroke="#64748b" stroke-width="2.5" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+  <path d="M760 692H1000" fill="none" stroke="#059669" stroke-width="3" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+  <path d="M1135 650V615" fill="none" stroke="#64748b" stroke-width="2.5" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+  <path d="M1145 520V477" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#arrow-amber)"/>
+  <path d="M1145 405V352" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#arrow-amber)"/>
+
+  <!-- GNSS satellite illustration -->
+  <g transform="translate(215 315)">
+    <path d="M-55 0L-28 -10M55 0L28 10M-55 0L-28 10M55 0L28 -10" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-52" y="-15" width="23" height="30" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="29" y="-15" width="23" height="30" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="8" fill="#2563eb"/>
+    <circle cx="0" cy="0" r="5" fill="#dbeafe"/>
+    <path d="M0 20V30M-8 31H8" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="215" y="365" text-anchor="middle" class="node-title">GNSS satellites</text>
+  <text x="215" y="384" text-anchor="middle" class="node-sub">Timing and orbit data</text>
+
+  <!-- Antenna node -->
+  <rect x="95" y="395" width="240" height="75" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <g transform="translate(127 431)" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round">
+    <path d="M-9 9Q0 0 9 9"/>
+    <path d="M-15 3Q0 -12 15 3"/>
+    <path d="M-21 -3Q0 -24 21 -3"/>
+    <circle cx="0" cy="12" r="3" fill="#0284c7" stroke="none"/>
+  </g>
+  <text x="160" y="427" class="node-title">ANN-MB1 antenna</text>
+  <text x="160" y="448" class="node-sub">Receives GNSS signals</text>
+
+  <!-- Receiver node -->
+  <rect x="85" y="505" width="260" height="125" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="104" y="528" width="42" height="42" rx="10" fill="#dbeafe"/>
+  <path d="M115 540H135M115 548H135M115 556H129" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="160" y="540" class="node-title">ZED-F9T receiver</text>
+  <text x="160" y="562" class="node-sub">1 Hz timing reference</text>
+  <rect x="102" y="584" width="98" height="27" rx="13.5" fill="#e0f2fe"/>
+  <text x="151" y="602" text-anchor="middle" class="edge-label" fill="#0369a1">1PPS edge</text>
+  <rect x="208" y="584" width="120" height="27" rx="13.5" fill="#f3e8ff"/>
+  <text x="268" y="602" text-anchor="middle" class="edge-label" fill="#7e22ce">NMEA RMC</text>
+
+  <!-- Grandmaster nodes -->
+  <rect x="450" y="510" width="170" height="90" rx="17" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+  <circle cx="480" cy="540" r="13" fill="#ffedd5"/>
+  <path d="M480 532V540L486 544" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+  <text x="502" y="542" class="node-title">ts2phc</text>
+  <text x="470" y="573" class="node-sub">Pairs PPS with NMEA time</text>
+
+  <rect x="650" y="315" width="180" height="105" rx="19" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <rect x="668" y="337" width="42" height="42" rx="10" fill="#d1fae5"/>
+  <circle cx="689" cy="358" r="13" fill="none" stroke="#059669" stroke-width="2"/>
+  <path d="M689 349V358L696 362" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+  <text x="720" y="353" class="node-title">I210 PHC</text>
+  <text x="720" y="375" class="node-sub">Grandmaster clock</text>
+  <text x="720" y="393" class="small">compute03</text>
+
+  <rect x="510" y="650" width="250" height="85" rx="18" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <circle cx="545" cy="692" r="17" fill="#d1fae5"/>
+  <path d="M538 692H552M545 685V699" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="574" y="688" class="node-title">ptp4l grandmaster</text>
+  <text x="574" y="710" class="node-sub">Advertises time over PTP</text>
+
+  <!-- Client nodes -->
+  <rect x="1010" y="275" width="270" height="77" rx="17" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="1045" cy="313" r="17" fill="#e2e8f0"/>
+  <path d="M1045 303V313L1052 317" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+  <text x="1075" y="309" class="node-title">CLOCK_REALTIME</text>
+  <text x="1075" y="331" class="node-sub">Clock applications read</text>
+
+  <rect x="1060" y="405" width="170" height="72" rx="17" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="1145" y="436" text-anchor="middle" class="node-title">phc2sys</text>
+  <text x="1145" y="456" text-anchor="middle" class="node-sub">Syncs system clock</text>
+
+  <rect x="1015" y="520" width="240" height="95" rx="18" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"/>
+  <rect x="1034" y="545" width="40" height="40" rx="10" fill="#ede9fe"/>
+  <circle cx="1054" cy="565" r="12" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M1054 557V565L1060 568" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+  <text x="1088" y="557" class="node-title">I210 PHC</text>
+  <text x="1088" y="579" class="node-sub">Client hardware clock</text>
+  <text x="1088" y="597" class="small">inside the VM</text>
+
+  <rect x="1000" y="650" width="270" height="85" rx="18" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"/>
+  <circle cx="1035" cy="692" r="17" fill="#ede9fe"/>
+  <path d="M1028 692H1042M1035 685V699" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="1065" y="688" class="node-title">ptp4l client</text>
+  <text x="1065" y="710" class="node-sub">Follows the grandmaster</text>
+
+  <!-- Connector labels -->
+  <rect x="405" y="423" width="103" height="27" rx="13.5" fill="#ffffff" stroke="#bae6fd"/>
+  <text x="456.5" y="441" text-anchor="middle" class="edge-label" fill="#0369a1">PPS edge</text>
+  <rect x="356" y="590" width="130" height="27" rx="13.5" fill="#ffffff" stroke="#e9d5ff"/>
+  <text x="421" y="608" text-anchor="middle" class="edge-label" fill="#7e22ce">RMC over USB</text>
+  <rect x="620" y="458" width="105" height="27" rx="13.5" fill="#ffffff" stroke="#e9d5ff"/>
+  <text x="672.5" y="476" text-anchor="middle" class="edge-label" fill="#7e22ce">steers PHC</text>
+  <rect x="747" y="515" width="104" height="27" rx="13.5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="799" y="533" text-anchor="middle" class="edge-label" fill="#475569">PHC timestamps</text>
+  <rect x="813" y="656" width="150" height="27" rx="13.5" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="888" y="674" text-anchor="middle" class="edge-label" fill="#047857">PTP exchange</text>
+  <rect x="1170" y="619" width="120" height="27" rx="13.5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1230" y="637" text-anchor="middle" class="edge-label" fill="#475569">servo adjusts PHC</text>
+
+  <!-- Legend -->
+  <rect x="50" y="815" width="1340" height="57" rx="18" fill="#ffffff" stroke="#d8e3f0"/>
+  <circle cx="92" cy="843" r="6" fill="#0284c7"/>
+  <text x="108" y="847" class="legend">1PPS = precise edge</text>
+  <circle cx="365" cy="843" r="6" fill="#7c3aed"/>
+  <text x="381" y="847" class="legend">NMEA RMC = time label</text>
+  <circle cx="683" cy="843" r="6" fill="#059669"/>
+  <text x="699" y="847" class="legend">PTP = network clock transfer</text>
+  <circle cx="1055" cy="843" r="6" fill="#d97706"/>
+  <text x="1071" y="847" class="legend">phc2sys = PHC to system clock</text>
+</svg>
